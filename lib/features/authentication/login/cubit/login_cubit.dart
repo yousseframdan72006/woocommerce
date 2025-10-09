@@ -2,7 +2,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:new_project/core/networking/api_result.dart';
 import 'package:new_project/features/authentication/login/cubit/login_state.dart';
 import 'package:new_project/features/authentication/login/data/models/login_request_body.dart';
-import 'package:new_project/features/authentication/login/data/models/login_response_body.dart';
 import 'package:new_project/features/authentication/login/data/repos/login_repo.dart';
 
 class LoginCubit extends Cubit<LoginState> {

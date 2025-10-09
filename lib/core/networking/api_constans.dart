@@ -1,4 +1,5 @@
 class ApiConstans {
-  static const String apiBaseUrl = "https://api.escuelajs.co/";
-  static const String login = "api/v1/users";
+  static const String apiBaseUrl = "https://dummyjson.com";
+  static const String login = "/auth/login";
+  static const String signup = "/users/add";
 }

@@ -7,56 +7,51 @@ class ApiErrorHandler {
       switch (error.type) {
         case DioExceptionType.badCertificate:
           return ApiErrorModel(
-            error_message:
+            message:
                 "Failed to verify the SSL certificate. Please try again later or use a different network.",
           );
         case DioExceptionType.connectionError:
           return ApiErrorModel(
-            error_message:
+            message:
                 "A connection error occurred. Please check your internet connection",
           );
         case DioExceptionType.connectionTimeout:
           return ApiErrorModel(
-            error_message:
+            message:
                 "Connection to the server timed out. Please try again later",
           );
         case DioExceptionType.receiveTimeout:
           return ApiErrorModel(
-            error_message:
+            message:
                 "The server took too long to respond. Please check your connection",
           );
         case DioExceptionType.sendTimeout:
           return ApiErrorModel(
-            error_message:
-                "Sending the request took too long. Please try again",
+            message: "Sending the request took too long. Please try again",
           );
         case DioExceptionType.unknown:
           return ApiErrorModel(
-            error_message:
+            message:
                 "An unknown error occurred. Check your internet or restart the app",
           );
         case DioExceptionType.cancel:
           return ApiErrorModel(
-            error_message: "The request was canceled before completion",
+            message: "The request was canceled before completion",
           );
         case DioExceptionType.badResponse:
           return _handleError(error.response?.data);
 
         default:
           return ApiErrorModel(
-            error_message: "Something went wrong. Please try again later",
+            message: "Something went wrong. Please try again later",
           );
       }
     } else {
-      return ApiErrorModel(error_message: "unknown error occurred");
+      return ApiErrorModel(message: "unknown error occurred");
     }
   }
 
   static ApiErrorModel _handleError(dynamic data) {
-    return ApiErrorModel(
-      messages: data["message"],
-      statusCode: data["statusCode"],
-      error: data["error"],
-    );
+    return ApiErrorModel(message: data["message"]);
   }
 }

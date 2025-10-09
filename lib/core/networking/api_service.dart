@@ -2,6 +2,8 @@ import 'package:dio/dio.dart';
 import 'package:new_project/core/networking/api_constans.dart';
 import 'package:new_project/features/authentication/login/data/models/login_request_body.dart';
 import 'package:new_project/features/authentication/login/data/models/login_response_body.dart';
+import 'package:new_project/features/authentication/signup/data/models/signup_request_body.dart';
+import 'package:new_project/features/authentication/signup/data/models/signup_response_body.dart';
 import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
 
@@ -13,4 +15,9 @@ abstract class ApiService {
 
   @POST(ApiConstans.login)
   Future<LoginResponseBody> login(@Body() LoginRequestBody loginRequestBody);
+
+  @POST(ApiConstans.signup)
+  Future<SignupResponseBody> signup(
+    @Body() SignupRequestBody signupRequestBody,
+  );
 }

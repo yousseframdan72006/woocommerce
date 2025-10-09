@@ -5,6 +5,7 @@ import 'package:new_project/core/routing/routes.dart';
 import 'package:new_project/features/authentication/forget_password/forget_password.dart';
 import 'package:new_project/features/authentication/login/cubit/login_cubit.dart';
 import 'package:new_project/features/authentication/login/login_screen.dart';
+import 'package:new_project/features/authentication/signup/cubit/signup_cubit.dart';
 import 'package:new_project/features/authentication/signup/signup_screen.dart';
 import 'package:new_project/features/authentication/verify_otp/verify_otp_screen.dart';
 import 'package:new_project/features/home/home_screen.dart';
@@ -21,7 +22,13 @@ class AppRouter {
               ),
         );
       case Routes.signupScreen:
-        return MaterialPageRoute(builder: (context) => SignupScreen());
+        return MaterialPageRoute(
+          builder:
+              (context) => BlocProvider(
+                create: (context) => getIt<SignupCubit>(),
+                child: SignupScreen(),
+              ),
+        );
       case Routes.forgetPasswordScreen:
         return MaterialPageRoute(builder: (context) => ForgetPassword());
       case Routes.verifyOtpScreen:

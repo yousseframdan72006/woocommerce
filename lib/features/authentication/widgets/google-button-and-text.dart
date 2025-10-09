@@ -5,6 +5,7 @@ import 'package:new_project/core/theming/texts.dart';
 import 'package:new_project/features/authentication/widgets/button_widgit.dart';
 
 class GoogleButtonAndText extends StatelessWidget {
+  final VoidCallback onTap;
   final String accountText;
   final String login_or_register;
 
@@ -12,6 +13,7 @@ class GoogleButtonAndText extends StatelessWidget {
     super.key,
     required this.login_or_register,
     required this.accountText,
+    required this.onTap,
   });
 
   @override
@@ -26,7 +28,6 @@ class GoogleButtonAndText extends StatelessWidget {
             Expanded(child: Divider(color: ColorManger.line, thickness: 1)),
           ],
         ),
-        SizedBox(height: 40.h),
 
         ButtonWidget(
           pathIcon: "assets/icons/google-icon.svg",
@@ -39,15 +40,21 @@ class GoogleButtonAndText extends StatelessWidget {
 
         SizedBox(height: 20.h),
 
-        RichText(
-          text: TextSpan(
-            children: [
-              TextSpan(text: accountText, style: TextStyles.font16GrayRegular),
-              TextSpan(
-                text: login_or_register,
-                style: TextStyles.font16BlackSemiBold,
-              ),
-            ],
+        GestureDetector(
+          onTap: onTap,
+          child: RichText(
+            text: TextSpan(
+              children: [
+                TextSpan(
+                  text: accountText,
+                  style: TextStyles.font16GrayRegular,
+                ),
+                TextSpan(
+                  text: login_or_register,
+                  style: TextStyles.font16BlackSemiBold,
+                ),
+              ],
+            ),
           ),
         ),
       ],
